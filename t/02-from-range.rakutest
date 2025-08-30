@@ -1,0 +1,28 @@
+use Test;
+use Version::Nginx;
+
+plan 8;
+
+my $v = Version::Nginx.new("1.2");
+isa-ok $v, Version::Nginx;
+
+my $range = ("==", $v).Slip;
+is-deeply $v.as-generic-range, $range, "did '()' expand ok";
+
+for \($v), \($v.Str) {
+    is-deeply Version::Nginx.as-generic-range(|$_), $range,
+      "did '$_.raku()' expand ok";
+}
+
+my $vp = Version::Nginx.new("1.2+");
+isa-ok $vp, Version::Nginx;
+
+my $rangep = (">=", $v, "<", Version::Nginx.new("1.3")).Slip;
+is-deeply $vp.as-generic-range, $rangep, "did '()' expand ok";
+
+for \($vp), \($vp.Str) {
+    is-deeply Version::Nginx.as-generic-range(|$_), $rangep,
+      "did '$_.raku()' expand ok";
+}
+
+# vim: expandtab shiftwidth=4
